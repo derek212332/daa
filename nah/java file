@@ -1,9 +1,0 @@
-src/main/java/com/example/crud/generic/GenericCrudController.java
-src/main/java/com/example/crud/model/LibraryBorrow.java
-src/main/java/com/example/crud/CrudApplication.java
-src/main/resources/application.properties
-src/main/resources/static/index.html
-src/test/java/com/example/crud/CrudApplicationTests.java
-
-in pom.xml chnage java version as per system
-src/main/java/com/example/crud/model/StudentMarks.java
