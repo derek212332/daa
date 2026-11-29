@@ -1,0 +1,22 @@
+//file - ubuntunew.yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ubuntunew
+  namespace: exam1
+spec:
+  containers:
+    - name: ubuntu
+      image: registry.lab.elarisystems.com/default/ubuntu
+      env:
+        - name: MESSAGE
+          value: "Hello MSRIT !!!!"
+      command: ["/bin/echo"]
+      args: ["$(MESSAGE)"]
+  restartPolicy: Never
+
+
+oc apply -f ubuntunew.yaml
+oc get pods -n exam1
+oc logs ubuntunew -n exam1
+oc delete pod ubuntunew -n exam1

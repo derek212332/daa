@@ -1,0 +1,8 @@
+oc run nginx1 --image=registry.lab.elarisystems.com/default/nginx --restart=Never --labels=app=v1 -n exam1
+oc run nginx2 --image=registry.lab.elarisystems.com/default/nginx --restart=Never --labels=app=v1 -n exam1
+oc run nginx3 --image=registry.lab.elarisystems.com/default/nginx --restart=Never --labels=app=v1 -n exam1
+oc get pods --show-labels -n exam1
+oc get pods -l app=v2 -n exam1
+oc label pods nginx1 nginx2 nginx3 app- -n exam1
+oc get pods --show-labels -n exam1
+oc delete pods nginx1 nginx2 nginx3 -n exam1

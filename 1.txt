@@ -1,0 +1,40 @@
+//file dep.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx
+  namespace: exam1
+  labels:
+    app: nginx
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+        - name: nginx
+          image: registry.lab.elarisystems.com/default/nginx
+          ports:
+            - containerPort: 80
+
+
+
+oc apply -f dep.yaml
+oc get pods -n exam1
+oc get deployment -n exam1
+oc expose deployment nginx --name=nginx-service --port=80 -n exam1
+oc get svc -n exam1
+oc expose service nginx-service --name=nginx-route -n exam1
+oc get route -n exam1
+curl http:// whatever
+
+oc delete deployment nginx -n exam1
+oc delete service nginx-service -n exam1
+oc delete route nginx-route -n exam1
+oc get all -n exam1
+oc delete project exam1

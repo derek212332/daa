@@ -1,0 +1,40 @@
+Q2 a - IMAGE UPDATE USING COMMAND LINE
+oc describe deployment nginx -n exam1
+oc set image deployment/nginx nginx=registry.lab.elarisystems.com/default/httpd -n exam1
+oc rollout status deployment/nginx -n exam1
+oc describe deployment nginx -n exam1
+curl http:// whatever
+
+# Q2 b - IMAGE UPDATE USING YAML
+//file -dep.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx
+  namespace: exam1
+  labels:
+    app: nginx
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+        - name: nginx
+          image: registry.lab.elarisystems.com/default/httpd
+          ports:
+            - containerPort: 80
+
+
+
+oc set image deployment/nginx nginx=registry.lab.elarisystems.com/default/nginx -n exam1
+oc rollout status deployment/nginx -n exam1
+oc apply -f dep.yaml
+oc rollout status deployment/nginx -n exam1
+oc describe deployment nginx -n exam1
+curl http:// whatever

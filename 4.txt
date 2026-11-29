@@ -1,0 +1,20 @@
+//file ubuntu.yaml
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ubuntu
+  namespace: exam1
+spec:
+  containers:
+    - name: ubuntu
+      image: registry.lab.elarisystems.com/default/ubuntu
+      command: ["/bin/bash", "-c"]
+      args: ["echo 'My name'"]
+  restartPolicy: Never
+
+
+oc apply -f ubuntu.yaml
+oc get pods -n exam1
+oc logs ubuntu -n exam1
+oc delete pod ubuntu -n exam1

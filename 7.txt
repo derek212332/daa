@@ -1,0 +1,59 @@
+//file 1 -pod1.yaml
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: testpod1
+  namespace: exam1
+  labels:
+    app: nginx
+spec:
+  containers:
+    - name: nginx
+      image: registry.lab.elarisystems.com/default/nginx
+      ports:
+        - containerPort: 80
+
+// file 2 - pod2.yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: testpod2
+  namespace: exam1
+spec:
+  affinity:
+    podAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        - labelSelector:
+            matchLabels:
+              app: nginx
+          topologyKey: kubernetes.io/hostname
+  containers:
+    - name: httpd
+      image: registry.lab.elarisystems.com/default/httpd
+      ports:
+        - containerPort: 80
+
+
+oc apply -f pod1.yaml
+oc wait --for=condition=Ready pod/testpod1 --timeout=180s -n exam1
+oc apply -f pod2.yaml
+oc wait --for=condition=Ready pod/testpod2 --timeout=180s -n exam1
+oc get pods -o wide -n exam1
+oc get pod testpod1 -n exam1 -o jsonpath='{.status.podIP}{"\n"}'
+oc get pod testpod2 -n exam1 -o jsonpath='{.status.podIP}{"\n"}'
+oc exec -it testpod2 -c httpd -n exam1 -- /bin/bash
+
+# COMMANDS INSIDE SECOND POD:
+
+apt update
+apt install -y curl
+
+# Replace with actual testpod1 IP
+curl http://<TESTPOD1_IP>:80
+
+# Exit
+exit
+
+# Delete both pods
+oc delete pod testpod1 testpod2 -n exam1
